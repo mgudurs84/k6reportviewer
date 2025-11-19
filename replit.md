@@ -91,6 +91,31 @@ The application follows Material Design principles with:
 - Subtle elevations and borders
 - Professional, tool-focused aesthetic
 
+## Deployment
+
+### Docker Support
+The application includes Docker support for easy deployment:
+- **Dockerfile**: Multi-stage build for optimized production images
+- **DOCKER.md**: Complete guide for building and running with Docker
+- See [DOCKER.md](./DOCKER.md) for detailed instructions
+
+### Windows Compatibility
+The application can run on Windows with a small manual update:
+- **cross-env**: Pre-installed package for cross-platform environment variables
+- **Manual setup required**: Update npm scripts in package.json to use cross-env (see SETUP_NOTES.md)
+- **WINDOWS.md**: Complete Windows setup and troubleshooting guide
+- See [WINDOWS.md](./WINDOWS.md) and [SETUP_NOTES.md](./SETUP_NOTES.md) for details
+
+### Running Locally
+```bash
+# Development (all platforms)
+npm run dev
+
+# Production build
+npm run build
+npm start
+```
+
 ## Future Enhancements
 - Multi-file comparison for tracking performance trends
 - Test run history with persistent storage

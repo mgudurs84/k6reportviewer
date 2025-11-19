@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+.git
+.gitignore
+README.md
+.DS_Store
+dist
+.replit
+replit.nix
+.config
+tmp
+logs
+*.log
+.vscode
+.idea
