@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { Card } from "@/components/ui/card";
 
 interface FileUploadProps {
-  onFileUpload: (data: any) => void;
+  onFileUpload: (data: any, filename: string) => void;
 }
 
 export default function FileUpload({ onFileUpload }: FileUploadProps) {
@@ -23,7 +23,7 @@ export default function FileUpload({ onFileUpload }: FileUploadProps) {
     try {
       const text = await file.text();
       const data = JSON.parse(text);
-      onFileUpload(data);
+      onFileUpload(data, file.name);
     } catch (err) {
       setError('Failed to parse JSON file. Please ensure it\'s a valid k6 output.');
       console.error('File parse error:', err);

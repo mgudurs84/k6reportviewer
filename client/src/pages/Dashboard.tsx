@@ -9,69 +9,22 @@ import ErrorRateChart from "@/components/ErrorRateChart";
 import MetricsTable from "@/components/MetricsTable";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Badge } from "@/components/ui/badge";
-
-//todo: remove mock functionality
-const generateMockData = () => ({
-  summary: {
-    duration: "2m 30s",
-    startTime: "14:30:15",
-    peakVUs: 150,
-    avgVUs: 100,
-    totalRequests: "12.5K",
-    requestRate: "83.3 req/s",
-    successRate: "99.8%",
-    failedRequests: 24,
-  },
-  responseTime: [
-    { time: '0s', p50: 45, p90: 120, p95: 150, p99: 220 },
-    { time: '30s', p50: 52, p90: 135, p95: 165, p99: 245 },
-    { time: '60s', p50: 48, p90: 128, p95: 158, p99: 235 },
-    { time: '90s', p50: 50, p90: 130, p95: 160, p99: 240 },
-    { time: '120s', p50: 46, p90: 125, p95: 155, p99: 230 },
-    { time: '150s', p50: 49, p90: 132, p95: 162, p99: 242 },
-  ],
-  requestRate: [
-    { time: '0s', requests: 45 },
-    { time: '30s', requests: 78 },
-    { time: '60s', requests: 92 },
-    { time: '90s', requests: 85 },
-    { time: '120s', requests: 88 },
-    { time: '150s', requests: 75 },
-  ],
-  virtualUsers: [
-    { time: '0s', vus: 10 },
-    { time: '30s', vus: 50 },
-    { time: '60s', vus: 100 },
-    { time: '90s', vus: 150 },
-    { time: '120s', vus: 150 },
-    { time: '150s', vus: 100 },
-  ],
-  errorRate: [
-    { time: '0s', success: 450, errors: 2 },
-    { time: '30s', success: 780, errors: 5 },
-    { time: '60s', success: 920, errors: 3 },
-    { time: '90s', success: 850, errors: 4 },
-    { time: '120s', success: 880, errors: 1 },
-    { time: '150s', success: 750, errors: 2 },
-  ],
-  metricsTable: [
-    { name: 'http_req_duration', min: '12.3ms', max: '456.7ms', avg: '45.2ms', p90: '120.5ms', p95: '155.3ms', p99: '235.8ms' },
-    { name: 'http_req_waiting', min: '10.1ms', max: '420.3ms', avg: '40.8ms', p90: '110.2ms', p95: '145.7ms', p99: '225.4ms' },
-    { name: 'http_req_connecting', min: '0.5ms', max: '25.4ms', avg: '2.3ms', p90: '5.8ms', p95: '8.2ms', p99: '15.6ms' },
-    { name: 'http_req_sending', min: '0.1ms', max: '8.5ms', avg: '0.8ms', p90: '1.5ms', p95: '2.1ms', p99: '4.2ms' },
-    { name: 'http_req_receiving', min: '0.2ms', max: '12.3ms', avg: '1.2ms', p90: '2.8ms', p95: '4.5ms', p99: '8.9ms' },
-  ],
-});
+import { parseK6JSON } from "@/lib/k6Parser";
 
 export default function Dashboard() {
   const [reportData, setReportData] = useState<any | null>(null);
   const [fileName, setFileName] = useState<string>("");
 
-  const handleFileUpload = (data: any) => {
+  const handleFileUpload = (data: any, filename: string) => {
     console.log('k6 report data loaded:', data);
-    //todo: remove mock functionality - parse actual k6 data
-    setReportData(generateMockData());
-    setFileName('performance-test.json');
+    try {
+      const parsedData = parseK6JSON(data);
+      setReportData(parsedData);
+      setFileName(filename);
+    } catch (error) {
+      console.error('Error parsing k6 data:', error);
+      // Could add error toast here
+    }
   };
 
   return (

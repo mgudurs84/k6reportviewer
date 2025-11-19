@@ -1,0 +1,87 @@
+# k6 Performance Report Viewer
+
+## Overview
+An elegant web application for visualizing k6 performance testing results. Built with React, TypeScript, and shadcn/ui components, following Material Design principles.
+
+## Features
+- **Drag-and-drop file upload** for k6 JSON output files
+- **Flexible JSON parsing** that adapts to various k6 output formats
+- **Interactive visualizations**:
+  - Response time distribution (p50, p90, p95, p99)
+  - Request rate over time
+  - Virtual users ramping
+  - Success vs error rates
+- **Detailed metrics tables** showing all HTTP metrics with percentiles
+- **Dark mode support** with persistent theme preference
+- **Responsive design** optimized for desktop, tablet, and mobile
+
+## Testing the Application
+
+### Sample File
+A sample k6 JSON output file is provided at:
+```
+attached_assets/sample-k6-output.json
+```
+
+You can download this file and upload it to the application to see the visualizations in action.
+
+### Using Your Own k6 Results
+1. Run your k6 test with JSON output:
+   ```bash
+   k6 run --out json=results.json your-test-script.js
+   ```
+   OR generate a summary JSON after the test completes (k6 automatically creates this)
+
+2. Upload the JSON file to the dashboard
+
+3. The parser will automatically extract and visualize:
+   - Test duration and timing
+   - Virtual user metrics
+   - HTTP request metrics
+   - Success/failure rates
+   - Response time percentiles
+
+## Architecture
+
+### Frontend
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter
+- **UI Components**: shadcn/ui (Radix UI primitives)
+- **Charts**: Recharts
+- **Styling**: Tailwind CSS with custom Material Design theme
+- **State Management**: React hooks
+
+### Parser (`client/src/lib/k6Parser.ts`)
+The k6 parser is designed to be flexible and handle various k6 output formats:
+- Extracts metrics from the `metrics` object
+- Calculates summary statistics (duration, VUs, request counts, success rates)
+- Generates time-series data for visualizations
+- Formats values appropriately (milliseconds for durations, human-readable numbers)
+- Handles missing fields gracefully with fallback values
+
+### Components
+- **FileUpload**: Drag-and-drop upload zone with progress indication
+- **SummaryCard**: Metric display cards with icons
+- **ResponseTimeChart**: Line chart for percentile distribution
+- **RequestRateChart**: Area chart for request throughput
+- **VirtualUsersChart**: Step chart for VU ramping
+- **ErrorRateChart**: Bar chart comparing success vs errors
+- **MetricsTable**: Detailed breakdown of all metrics
+- **ThemeToggle**: Light/dark mode switcher
+
+## Design Guidelines
+The application follows Material Design principles with:
+- Roboto and Roboto Mono fonts for consistency
+- Clean, data-first layouts
+- Consistent spacing (4px, 8px, 12px, 16px)
+- Blue primary color scheme (hsl(210, 92%, 45%))
+- Subtle elevations and borders
+- Professional, tool-focused aesthetic
+
+## Future Enhancements
+- Multi-file comparison for tracking performance trends
+- Test run history with persistent storage
+- Custom threshold visualization
+- PDF export functionality
+- Advanced filtering and drill-down capabilities
+- Real-time streaming for live test monitoring
