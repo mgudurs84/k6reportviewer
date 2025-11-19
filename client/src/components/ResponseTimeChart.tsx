@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 interface ResponseTimeChartProps {
@@ -16,6 +16,9 @@ export default function ResponseTimeChart({ data }: ResponseTimeChartProps) {
     <Card data-testid="card-response-time-chart">
       <CardHeader>
         <CardTitle className="text-lg font-medium">Response Time Distribution</CardTitle>
+        <CardDescription className="text-xs">
+          Lower percentiles (p50) show typical response times, while higher percentiles (p99) reveal worst-case scenarios. All values in milliseconds.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>

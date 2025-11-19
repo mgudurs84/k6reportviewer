@@ -8,8 +8,10 @@ import VirtualUsersChart from "@/components/VirtualUsersChart";
 import ErrorRateChart from "@/components/ErrorRateChart";
 import MetricsTable from "@/components/MetricsTable";
 import ThemeToggle from "@/components/ThemeToggle";
+import MetricsGlossaryDialog from "@/components/MetricsGlossaryDialog";
 import { Badge } from "@/components/ui/badge";
 import { parseK6JSON } from "@/lib/k6Parser";
+import { metricsGlossary } from "@/lib/metricsGlossary";
 
 export default function Dashboard() {
   const [reportData, setReportData] = useState<any | null>(null);
@@ -46,7 +48,10 @@ export default function Dashboard() {
               )}
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <MetricsGlossaryDialog />
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -76,24 +81,28 @@ export default function Dashboard() {
                 value={reportData.summary.duration}
                 subtitle={`Started at ${reportData.summary.startTime}`}
                 icon={Clock}
+                description={metricsGlossary.testDuration.description}
               />
               <SummaryCard
                 title="Peak VUs"
                 value={reportData.summary.peakVUs}
                 subtitle={`Average: ${reportData.summary.avgVUs} VUs`}
                 icon={Users}
+                description={metricsGlossary.virtualUsers.description}
               />
               <SummaryCard
                 title="Total Requests"
                 value={reportData.summary.totalRequests}
                 subtitle={reportData.summary.requestRate}
                 icon={Activity}
+                description={metricsGlossary.totalRequests.description}
               />
               <SummaryCard
                 title="Success Rate"
                 value={reportData.summary.successRate}
                 subtitle={`${reportData.summary.failedRequests} failed requests`}
                 icon={CheckCircle2}
+                description={metricsGlossary.successRate.description}
               />
             </div>
 

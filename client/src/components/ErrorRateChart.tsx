@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 interface ErrorRateChartProps {
@@ -14,6 +14,9 @@ export default function ErrorRateChart({ data }: ErrorRateChartProps) {
     <Card data-testid="card-error-rate-chart">
       <CardHeader>
         <CardTitle className="text-lg font-medium">Success vs Error Rate</CardTitle>
+        <CardDescription className="text-xs">
+          Compares successful requests to failures. Errors include timeouts, 4xx/5xx status codes, and connection failures.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>

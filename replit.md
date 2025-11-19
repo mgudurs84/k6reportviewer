@@ -12,6 +12,11 @@ An elegant web application for visualizing k6 performance testing results. Built
   - Virtual users ramping
   - Success vs error rates
 - **Detailed metrics tables** showing all HTTP metrics with percentiles
+- **Comprehensive help system**:
+  - Tooltip explanations on summary cards (hover over help icons)
+  - Chart descriptions explaining what each visualization shows
+  - Interactive metric names in tables with detailed explanations
+  - Help modal with complete performance metrics glossary
 - **Dark mode support** with persistent theme preference
 - **Responsive design** optimized for desktop, tablet, and mobile
 
@@ -61,13 +66,21 @@ The k6 parser is designed to be flexible and handle various k6 output formats:
 
 ### Components
 - **FileUpload**: Drag-and-drop upload zone with progress indication
-- **SummaryCard**: Metric display cards with icons
-- **ResponseTimeChart**: Line chart for percentile distribution
-- **RequestRateChart**: Area chart for request throughput
-- **VirtualUsersChart**: Step chart for VU ramping
-- **ErrorRateChart**: Bar chart comparing success vs errors
-- **MetricsTable**: Detailed breakdown of all metrics
+- **SummaryCard**: Metric display cards with icons and optional tooltips
+- **ResponseTimeChart**: Line chart for percentile distribution with explanatory descriptions
+- **RequestRateChart**: Area chart for request throughput with explanatory descriptions
+- **VirtualUsersChart**: Step chart for VU ramping with explanatory descriptions
+- **ErrorRateChart**: Bar chart comparing success vs errors with explanatory descriptions
+- **MetricsTable**: Detailed breakdown of all metrics with hoverable explanations
+- **MetricsGlossaryDialog**: Comprehensive help modal with full metrics guide
 - **ThemeToggle**: Light/dark mode switcher
+
+### Help System (`client/src/lib/metricsGlossary.ts`)
+Centralized glossary of all performance testing terms with explanations for:
+- Summary metrics (duration, VUs, requests, success rate)
+- Response time percentiles (p50, p90, p95, p99)
+- HTTP request metrics (duration, waiting, connecting, sending, receiving, blocked, TLS)
+- Statistical terms (min, max, avg, med)
 
 ## Design Guidelines
 The application follows Material Design principles with:

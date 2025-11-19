@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface VirtualUsersChartProps {
@@ -13,6 +13,9 @@ export default function VirtualUsersChart({ data }: VirtualUsersChartProps) {
     <Card data-testid="card-virtual-users-chart">
       <CardHeader>
         <CardTitle className="text-lg font-medium">Virtual Users Over Time</CardTitle>
+        <CardDescription className="text-xs">
+          Shows how many simulated users (VUs) were active during the test. Helps correlate performance with load levels.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>

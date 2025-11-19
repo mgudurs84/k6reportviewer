@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface RequestRateChartProps {
@@ -13,6 +13,9 @@ export default function RequestRateChart({ data }: RequestRateChartProps) {
     <Card data-testid="card-request-rate-chart">
       <CardHeader>
         <CardTitle className="text-lg font-medium">Request Rate</CardTitle>
+        <CardDescription className="text-xs">
+          Shows your system's throughput - how many requests per second (req/s) were processed. Higher values indicate better performance.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
